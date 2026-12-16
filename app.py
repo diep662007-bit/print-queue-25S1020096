@@ -22,8 +22,17 @@ def xem_hang_doi():
     return tong_trang
 
 def in_tiep():
-    pass
-
+    global giay_con
+    if not hang_doi:
+        return False
+    lenh = hang_doi[0]
+    if lenh["so_trang"] > giay_con:
+        return False
+    giay_con -= lenh["so_trang"]
+    thanh_tien = lenh["so_trang"] * GIA_TRANG
+    hang_doi.pop(0)
+    print(f"Da in cho MSSV {lenh['ma_sv']} - So trang: {lenh['so_trang']} - Thanh tien: {thanh_tien}d - Giay con: {giay_con}")
+    return True
 
 if __name__ == "__main__":
     print("Hàng đợi in phòng máy")
