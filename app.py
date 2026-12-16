@@ -28,6 +28,10 @@ def in_tiep():
     lenh = hang_doi[0]
     if lenh["so_trang"] > giay_con:
         return False
+    giay_con -= lenh["so_trang"]
+    thanh_tien = lenh["so_trang"] * GIA_TRANG
+    hang_doi.pop(0)
+    print(f"Da in cho MSSV {lenh['ma_sv']} - So trang: {lenh['so_trang']} - Thanh tien: {thanh_tien}d - Giay con: {giay_con}")
     return True
 
 if __name__ == "__main__":
