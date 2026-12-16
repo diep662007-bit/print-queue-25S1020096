@@ -22,8 +22,13 @@ def xem_hang_doi():
     return tong_trang
 
 def in_tiep():
-    pass
-
+    global giay_con
+    if not hang_doi:
+        return False
+    lenh = hang_doi[0]
+    if lenh["so_trang"] > giay_con:
+        return False
+    return True
 
 if __name__ == "__main__":
     print("Hàng đợi in phòng máy")
